@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My YouTube year</title>
+<style>
+__FONTS__
+:root{--bg:#f1ece2;--ink:#121212;--mut:#6b6358;--cream:#fff6e8;--coral:#ff5a36;--indigo:#2d1b8f;--lime:#d9ff5b;--sun:#ffd23f;--teal:#0f766e;--pink:#ff8fc7;--line:#e0d8ca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 20px 70px}
+.mono,.k{font-family:"DM Mono",ui-monospace,monospace}
+.k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1{font-weight:800;font-size:clamp(40px,7vw,68px);line-height:.95;letter-spacing:-.03em;margin:10px 0 8px}
+h1 span{background:var(--coral);color:#fff;padding:0 12px;border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+h2{font-weight:800;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 26px;font-size:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+nav a{font:500 12px "DM Mono";text-decoration:none;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px}
+nav a:hover{background:var(--ink);color:#fff}
+section{margin:64px 0 0}
+.lede{color:var(--mut);margin:0 0 20px;max-width:720px}
+/* ---------- story cards ---------- */
+.reel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:start}
+.s{aspect-ratio:9/16;border-radius:24px;padding:20px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 40px -22px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.s:nth-child(odd){transform:rotate(-1.3deg)}.s:nth-child(even){transform:rotate(1.3deg) translateY(14px)}
+.s:hover{transform:translateY(-6px)!important}
+.s::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pg{position:absolute;top:12px;left:18px;right:18px;display:flex;gap:4px}.pg i{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.3}.pg i.on{opacity:1}
+.s .k{margin-top:12px}
+.c1{background:var(--coral);color:#fff}.c2{background:var(--indigo);color:var(--lime)}.c3{background:var(--sun)}.c4{background:var(--teal);color:var(--cream)}.c5{background:var(--ink);color:var(--cream)}.c6{background:var(--pink)}
+.huge{font-weight:800;font-size:clamp(54px,6.4vw,84px);line-height:.82;letter-spacing:-.05em}
+.mid{font-weight:700;font-size:clamp(17px,1.8vw,22px);line-height:1.05;letter-spacing:-.01em}
+.small{font-size:12.5px;line-height:1.35;opacity:.92}
+.sticker{position:absolute;right:12px;top:58px;width:78px;height:78px;border-radius:50%;background:var(--cream);color:var(--coral);display:grid;place-items:center;text-align:center;font-weight:800;font-size:11px;line-height:1.05;transform:rotate(14deg);box-shadow:0 6px 14px rgba(0,0,0,.18);padding:8px}
+.words div{font-weight:800;line-height:1.08;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.words b{font:500 10px "DM Mono";opacity:.8;white-space:nowrap}
+.save{position:absolute;right:10px;bottom:10px;z-index:3;border:0;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font:600 11px "Bricolage Grotesque";padding:6px 10px;cursor:pointer;opacity:0;transition:opacity .2s}
+.s:hover .save{opacity:1}
+.reelbar{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 14px "Bricolage Grotesque";padding:11px 18px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel{border-radius:24px;padding:24px;background:var(--cream);border:2px solid var(--ink);position:relative;overflow:hidden}
+.panel.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.panel.coral{background:var(--coral);color:#fff;border-color:var(--coral)}
+.panel.sun{background:var(--sun);border-color:var(--sun)}
+.panel.teal{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.panel h3{font-weight:800;font-size:22px;letter-spacing:-.01em;margin:6px 0 12px;line-height:1.1}
+.trow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 58px;gap:10px;align-items:center;margin:8px 0;font-weight:600;font-size:14px;cursor:pointer;border-radius:10px;padding:2px 4px}
+.trow:hover,.trow.sel{background:rgba(0,0,0,.05)}
+.trow i{height:22px;border-radius:7px;display:block;transition:width .35s}
+.trow b{font:500 12px "DM Mono";text-align:right}
+.slider{display:grid;grid-template-columns:minmax(120px,190px) 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.total{font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;margin:8px 0}
+.list .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1.5px dashed rgba(0,0,0,.15);font-size:14px}
+.panel.dark .list .row,.panel.teal .list .row,.panel.coral .list .row{border-color:rgba(255,255,255,.2)}
+.list .row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .row b{font:500 12px "DM Mono";flex:none}
+.drill{margin-top:18px;display:none}.drill.on{display:block}
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:3px;font:500 10px "DM Mono"}
+.heat div{aspect-ratio:1;border-radius:4px}
+.heat .lab{aspect-ratio:auto;display:flex;align-items:center}
+.hbars{display:flex;align-items:flex-end;gap:4px;height:140px}
+.hbars div{flex:1;border-radius:6px 6px 2px 2px;background:var(--ink);position:relative;min-height:2px}
+.hbars div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 9.5px "DM Mono";color:var(--mut)}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0}
+.stack div{display:flex;align-items:center;justify-content:center;font:500 11px "DM Mono";color:#fff;white-space:nowrap;overflow:hidden}
+.note{font-size:13px;color:var(--mut)}
+.panel.dark .note,.panel.teal .note,.panel.coral .note{color:inherit;opacity:.8}
+footer{margin-top:60px;text-align:center;font:400 12px "DM Mono";color:var(--mut)}
+@media(max-width:1000px){.reel{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:620px){.reel{grid-template-columns:repeat(2,1fr)}.trow,.slider{grid-template-columns:110px 1fr 50px}}
+</style></head><body><div class="wrap">
+<div class="k">Built on my laptop with YouTube History Analyzer</div>
+<h1>My <span>YouTube</span> year</h1>
+<p class="sub" id="sub"></p>
+<nav><a href="#stories">Stories</a><a href="#hours">Hours</a><a href="#channels">Channels</a><a href="#when">When</a><a href="#how">How</a><a href="#method">Method</a></nav>
+
+<section id="stories" style="margin-top:0">
+ <div class="reel" id="reel"></div>
+ <div class="reelbar"><span class="note">Hover a card and press Save, or save all six. Cards show totals, topics and one channel name. No video titles.</span><button class="btn" id="saveAll">Save all cards</button></div>
+</section>
+
+<section id="hours">
+ <h2 id="hoursH">Where the hours went</h2>
+ <p class="lede" id="hoursLede"></p>
+ <div class="grid2">
+  <div class="panel"><div class="k" id="hoursK">Hours by topic. Click one to look inside.</div><div id="topicBars" style="margin-top:10px"></div><div class="drill" id="drill"></div></div>
+  <div class="panel dark" id="tunePanel"><div class="k">Tune the estimate</div>
+   <div class="total" id="liveTotal"></div><div class="note" id="liveNote"></div>
+   <p class="small" style="margin:14px 0 6px">How much of a typical video do you finish, per topic? Drag to match your habits.</p>
+   <div id="sliders"></div>
+   <div class="slider" style="margin-top:12px"><span>Cap per video</span><input type="range" id="cap" min="20" max="240" step="10"><b class="mono" id="capv"></b></div>
+   <button class="btn alt" id="reset" style="color:var(--cream);border-color:var(--cream);margin-top:10px">Reset</button>
+  </div>
+ </div>
+</section>
+
+<section id="channels">
+ <h2>Your channels</h2>
+ <p class="lede">Not just the most-watched. The ones you kept coming back to, the new ones, and the ones you drifted away from.</p>
+ <div class="grid3">
+  <div class="panel coral"><div class="k">Ride or die</div><h3>Watched in the most months</h3><div class="list" id="loyal"></div></div>
+  <div class="panel sun"><div class="k">New this year</div><h3>Channels you found</h3><div class="list" id="newch"></div></div>
+  <div class="panel teal"><div class="k">Rediscover</div><h3>Loved them, then stopped</h3><div class="list" id="redisc"></div></div>
+ </div>
+</section>
+
+<section id="when">
+ <h2>When you watch</h2>
+ <p class="lede">Every watch counts here, Shorts included. Times are in <span id="tz"></span>.</p>
+ <div class="grid2">
+  <div class="panel"><div class="k">Day by hour</div><div class="heat" id="heat" style="margin-top:14px"></div></div>
+  <div class="panel"><div class="k">Watches per month</div><div class="hbars" id="monthly" style="margin:18px 0 22px"></div><div class="k" style="margin-top:26px">Shorts share by hour</div><div class="hbars" id="shortsHour" style="height:90px;margin:12px 0 22px"></div></div>
+ </div>
+</section>
+
+<section id="how">
+ <h2>How you watch</h2>
+ <div class="grid3">
+  <div class="panel dark"><div class="k">Sessions</div><h3 id="sessHead"></h3><div class="list" id="binges"></div><p class="note" id="lateNote" style="margin-top:12px"></p></div>
+  <div class="panel"><div class="k">Freshness</div><h3 id="freshHead"></h3><div id="fresh"></div></div>
+  <div class="panel"><div class="k">Language mix</div><h3>What language you watch in</h3><div class="stack" id="langStack"></div><div id="langList" class="list"></div><p class="note">Detected from titles and the video's language setting. A rough signal, not exact.</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel sun"><div class="k">On repeat</div><h3>Videos you came back to</h3><div class="list" id="repeats"></div></div>
+  <div class="panel"><div class="k">Shorts vs long-form</div><h3 id="shortsHead"></h3><div class="stack" id="shortsStack"></div><p class="note" id="shortsNote"></p></div>
+ </div>
+</section>
+
+
+<section id="method">
+ <h2>How these numbers are made</h2>
+ <div class="grid2">
+  <div class="panel dark"><div class="k">The honest part</div>
+   <p>YouTube's export lists every video you opened, with no minutes watched. So hours here are an <b>estimate</b>: each long-form video counts once, at the share you set above (default <span id="pdef"></span>), capped per video. Shorts are estimated separately. Live and 24/7 streams are left out.</p>
+   <p>Topics are sorted by meaning on this computer. Anything unclear stays <b>Uncategorized</b> instead of being forced into a box.</p></div>
+  <div class="panel"><div class="k">Private by design</div>
+   <p>This file was made on this computer from your Google Takeout export. It opens without internet and nothing in it is uploaded anywhere. If you chose an online AI model for sorting topics, only video titles and channel names were sent to it.</p>
+   <p class="note">Made with YouTube History Analyzer, an open-source tool (github.com/aman-beniwal/youtube-history-analyzer).</p></div>
+ </div>
+</section>
+<footer>Made on my laptop. My history stayed here.</footer>
+</div>
+<script>__SCREENSHOT__</script>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const esc=s=>(''+(s??'')).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString();
+const PAL=['#ff5a36','#2d1b8f','#ffd23f','#0f766e','#ff8fc7','#121212','#7a5af8','#e8a33d','#3aa17e','#c2410c','#64748b','#b91c1c'];
+const T=D.totals, H=D.has_hours;
+let cap=D.cap_min;
+const topics=D.topics.map(t=>({...t,p0:t.p}));
+if(D.has_hours)topics.sort((a,b)=>(a.name==='Uncategorized')-(b.name==='Uncategorized')||b.durations.reduce((x,d)=>x+Math.min(b.p*d,cap*60),0)-a.durations.reduce((x,d)=>x+Math.min(a.p*d,cap*60),0));
+topics.forEach((t,i)=>t.col=t.name==='Uncategorized'?'#b8b0a2':PAL[i%PAL.length]);
+const hrsOf=t=>t.durations.reduce((a,d)=>a+Math.min(t.p*d,cap*60),0)/3600;
+const totalHrs=()=>topics.reduce((a,t)=>a+hrsOf(t),0);
+const hourName=h=>h===0?'12 am':h<12?h+' am':h===12?'12 pm':(h-12)+' pm';
+const persona=h=>(h>=21||h<=3)?'Certified night owl.':(h>=5&&h<=10)?'Early bird.':(h>=11&&h<=16)?'Daytime watcher.':'Evening regular.';
+
+$('sub').textContent=`${D.range} · ${fmt(T.watches)} watches · ${fmt(T.channels)} channels · the numbers YouTube Recap doesn't show you`;
+$('tz').textContent=D.timezone;
+
+// ---------- svg helpers
+function clock(size,bar,peak,label){const c=size/2,inner=size*.2,len=size*.26,mx=Math.max(...D.hourly,1);
+ let s=`<svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size}px;display:block;margin:auto">`;
+ D.hourly.forEach((v,h)=>{const a=h/24*2*Math.PI-Math.PI/2,l=4+v/mx*len;s+=`<line x1="${c+Math.cos(a)*inner}" y1="${c+Math.sin(a)*inner}" x2="${c+Math.cos(a)*(inner+l)}" y2="${c+Math.sin(a)*(inner+l)}" stroke="${v===mx?peak:bar}" stroke-width="${size/40}" stroke-linecap="round"/>`});
+ [['12am',0],['6am',6],['12pm',12],['6pm',18]].forEach(([t,h])=>{const a=h/24*2*Math.PI-Math.PI/2,r=inner-12;s+=`<text x="${c+Math.cos(a)*r}" y="${c+Math.sin(a)*r+3}" text-anchor="middle" font-size="${size/24}" font-family="DM Mono" fill="${label}" opacity=".75">${t}</text>`});
+ return s+'</svg>'}
+function barcode(col){const w=365,h=200,mx=Math.max(...D.days,1),bw=w/D.days.length;let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" width="100%" height="100%" style="display:block">`;
+ D.days.forEach((v,i)=>{if(v)s+=`<rect x="${(i*bw).toFixed(2)}" y="0" width="${Math.max(.7,bw-.3).toFixed(2)}" height="${h}" fill="${col}" opacity="${(.25+.75*v/mx).toFixed(2)}"/>`});return s+'</svg>'}
+
+// ---------- stories
+function stories(){
+ const top=topics.filter(t=>t.name!=='Uncategorized').slice(0,7),mx=Math.max(...top.map(t=>H?hrsOf(t):t.videos),1);
+ const busiest=D.days.indexOf(Math.max(...D.days)), loyal=D.loyal[0];
+ const pg=n=>`<div class="pg">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+ const hrs=H?totalHrs():0;
+ const cards=[
+  `<div class="s c1">${pg(1)}<div class="k">This year you gave YouTube</div>${H?'<div class="sticker">honest<br>estimate,<br>not a guess</div>':''}
+   <div><div class="huge">${H?fmt(hrs):fmt(T.longform)}</div><div class="mid">${H?'hours of long-form.':'long-form videos.'}</div>
+   <div class="small" style="margin-top:8px">${H?`About ${fmt(hrs/24)} full days. Likely between ${fmt(T.hours_low)} and ${fmt(T.hours_high)} hours.`:`Plus ${fmt(T.shorts)} Shorts.`}</div></div></div>`,
+  `<div class="s c2">${pg(2)}<div class="k">Where it went</div><div class="words">${top.map(t=>{const v=H?hrsOf(t):t.videos;return `<div style="font-size:${11+v/mx*12}px;opacity:${.55+.45*v/mx}"><span>${esc(t.name.split(/[ ,&]/)[0])}</span><b>${H?fmt(v)+'h':fmt(v)}</b></div>`}).join('')}</div><div class="small">Sorted by meaning, on this laptop.</div></div>`,
+  `<div class="s c3">${pg(3)}<div class="k">When you watch</div>${clock(220,'#121212','#ff5a36','#121212')}<div><div class="mid">${persona(D.peak_hour)}</div><div class="small">Your peak hour: ${hourName(D.peak_hour)}.</div></div></div>`,
+  `<div class="s c4">${pg(4)}<div class="k">The year, one line per day</div><div style="height:46%">${barcode('#fff6e8')}</div><div><div class="mid">${fmt(T.active_days)} days with YouTube.</div><div class="small">Busiest: ${fmt(D.days[busiest])} watches in one day.</div></div></div>`,
+  `<div class="s c5">${pg(5)}<div class="k">Ride or die</div><div><div class="mid" style="font-size:26px;color:var(--lime)">${loyal?esc(loyal.channel):'No clear favourite'}</div><div class="small" style="margin-top:8px">${loyal?`Watched in ${loyal.months} of ${loyal.of} months.`:''}</div></div><div class="small">${D.new_channels.length} new channels found this year.</div></div>`,
+  `<div class="s c6">${pg(6)}<div class="k">My YouTube year</div><div><div class="huge" style="font-size:clamp(48px,5.4vw,70px)">${H?fmt(hrs)+'h':fmt(T.longform)}</div><div class="mid" style="margin-top:6px">${top.slice(0,3).map(t=>esc(t.name.split(/[ ,&]/)[0])).join(' · ')}</div><div class="small" style="margin-top:6px">${persona(D.peak_hour).replace('.','')}${D.fresh_week_pct!=null?` · ${D.fresh_week_pct}% watched within a week`:''}</div></div><div class="small mono" style="font-size:10px">made on my laptop</div></div>`];
+ $('reel').innerHTML=cards.join('');
+ document.querySelectorAll('.s').forEach((el,i)=>{const b=document.createElement('button');b.className='save';b.textContent='Save';b.onclick=()=>savePng(el,`my-youtube-year-${i+1}.png`);el.appendChild(b)});
+}
+async function savePng(el,name){
+ if(!window.modernScreenshot){alert('Image export is unavailable in this browser.');return}
+ const t=el.style.transform;el.style.transform='none';el.querySelector('.save').style.display='none';
+ try{const url=await modernScreenshot.domToPng(el,{scale:3});const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+ finally{el.style.transform=t;el.querySelector('.save').style.display=''}
+}
+$('saveAll').onclick=async()=>{const els=[...document.querySelectorAll('.s')];for(let i=0;i<els.length;i++)await savePng(els[i],`my-youtube-year-${i+1}.png`)};
+
+// ---------- hours + sliders
+let selected=null;
+function renderHours(){
+ const vals=topics.map(t=>H?hrsOf(t):t.videos),mx=Math.max(...vals,1);
+ $('topicBars').innerHTML=topics.map((t,i)=>`<div class="trow ${selected===i?'sel':''}" data-i="${i}"><span>${esc(t.name)}</span><i style="width:${vals[i]/mx*100}%;background:${t.col}"></i><b>${H?fmt(vals[i])+'h':fmt(vals[i])}</b></div>`).join('');
+ document.querySelectorAll('.trow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;selected=selected===i?null:i;renderHours();drill()});
+ if(H){const tot=totalHrs();$('liveTotal').textContent=fmt(tot)+' hours';$('liveNote').textContent=`about ${fmt(tot/24)} full days of long-form video, plus about ${fmt(T.shorts_hours)} hours of Shorts`;
+  stories();}
+}
+function drill(){const el=$('drill');if(selected===null){el.className='drill';return}
+ const t=topics[selected];el.className='drill on';
+ el.innerHTML=`<h3>${esc(t.name)}</h3><div class="note">${fmt(t.videos)} videos · ${fmt(t.channels)} channels</div>
+  <div class="grid2" style="margin-top:10px"><div><div class="k">Top channels</div><div class="list">${t.top_channels.map(c=>`<div class="row"><span>${esc(c.channel)}</span><b>${H?c.hours+'h':c.videos}</b></div>`).join('')}</div></div>
+  <div><div class="k">Longest videos</div><div class="list">${t.top_videos.map(v=>`<div class="row"><span><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></span><b>${v.dur?Math.round(v.dur/60)+'m':''}</b></div>`).join('')}</div></div></div>`}
+function sliders(){
+ if(!H){$('tunePanel').innerHTML=`<div class="k">No video lengths</div><h3 style="margin-top:10px">Hours need a YouTube API key.</h3><p class="small">This dashboard was made in no-key mode, so it counts videos instead of hours. Ask your setup assistant to add a key and run it again.</p>`;return}
+ $('sliders').innerHTML=topics.map((t,i)=>`<div class="slider"><span>${esc(t.name)}</span><input type="range" min="0.1" max="1" step="0.05" value="${t.p}" data-i="${i}"><b class="mono" id="pv${i}">${Math.round(t.p*100)}%</b></div>`).join('');
+ document.querySelectorAll('#sliders input').forEach(s=>s.oninput=()=>{const i=+s.dataset.i;topics[i].p=+s.value;$('pv'+i).textContent=Math.round(s.value*100)+'%';renderHours()});
+ $('cap').value=cap;$('capv').textContent=cap+'m';$('cap').oninput=e=>{cap=+e.target.value;$('capv').textContent=cap+'m';renderHours()};
+ $('reset').onclick=()=>{topics.forEach(t=>t.p=t.p0);cap=D.cap_min;sliders();renderHours()};
+}
+$('hoursLede').textContent=H?`Each long-form video counted once. Estimated, not measured: YouTube doesn't record minutes watched. Likely range ${fmt(T.hours_low)} to ${fmt(T.hours_high)} hours.`:'Counted in videos, because this dashboard was made without video lengths.';
+$('pdef').textContent=Math.round(D.p_default*100)+'%';
+if(!H){$('hoursH').textContent='Where your videos went';$('hoursK').textContent='Videos by topic. Click one to look inside.';$('tunePanel').style.alignSelf='start'}
+
+// ---------- channels
+const lst=(id,rows)=>{$(id).innerHTML=rows.length?rows.map(([a,b])=>`<div class="row"><span>${esc(a)}</span><b>${b}</b></div>`).join(''):'<p class="small">Nothing here yet.</p>'};
+lst('loyal',D.loyal.map(c=>[c.channel,`${c.months}/${c.of} mo`]));
+lst('newch',D.new_channels.map(c=>[c.channel,`${c.videos} videos`]));
+lst('redisc',D.rediscover.map(c=>[c.channel,`${c.videos} videos`]));
+
+// ---------- when
+(function(){const mx=Math.max(...D.heat.map(x=>x[2]),1),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let h='<div></div>'+[...Array(24).keys()].map(i=>`<div class="lab" style="justify-content:center">${i%6===0?i:''}</div>`).join('');
+ for(let d=0;d<7;d++){h+=`<div class="lab">${days[d]}</div>`;for(let x=0;x<24;x++){const v=D.heat[d*24+x][2],a=v/mx;h+=`<div title="${days[d]} ${x}:00, ${v} watches" style="background:${a?`rgba(255,90,54,${(.12+.88*a).toFixed(2)})`:'#e9e2d5'}"></div>`}}
+ $('heat').innerHTML=h;
+ const mm=Math.max(...D.monthly_watches,1);$('monthly').innerHTML=D.monthly_watches.map((v,i)=>`<div title="${D.months[i]}: ${v}" style="height:${v/mm*100}%"><span>${D.months[i].slice(5)}</span></div>`).join('');
+ $('shortsHour').innerHTML=D.shorts_by_hour.map((v,i)=>`<div title="${i}:00, ${v}% Shorts" style="height:${v}%;background:var(--coral)"><span>${i%6===0?i:''}</span></div>`).join('');})();
+
+// ---------- how
+const S=D.sessions;$('sessHead').textContent=`${fmt(S.count)} sessions, typically ${S.median} watches each`;
+lst('binges',S.binges.map(b=>[`${b.date}, over ${b.mins} min`,`${b.n} watches`]));
+$('lateNote').textContent=S.late_chains?`${S.late_chains} times you chained 5+ videos between midnight and 4 am.`:'';
+const fm=Math.max(...D.fresh.map(f=>f.n),1);$('freshHead').textContent=D.fresh_week_pct!=null?`${D.fresh_week_pct}% of videos watched within a week of upload`:'Needs video details';
+$('fresh').innerHTML=D.fresh.map((f,i)=>`<div class="trow" style="cursor:default;grid-template-columns:130px 1fr 44px"><span>${f.label}</span><i style="width:${f.n/fm*100}%;background:${PAL[i]}"></i><b>${fmt(f.n)}</b></div>`).join('');
+const lt=D.languages.reduce((a,l)=>a+l.n,0)||1,LC={'Hindi':'#ff5a36','Hinglish':'#2d1b8f','English & other':'#0f766e'};
+$('langStack').innerHTML=D.languages.map(l=>`<div style="width:${l.n/lt*100}%;background:${LC[l.label]||'#999'}">${Math.round(l.n/lt*100)}%</div>`).join('');
+lst('langList',D.languages.map(l=>[l.label,`${fmt(l.n)} videos`]));
+lst('repeats',D.repeats.map(r=>[r.title,`${r.n}×`]));
+const st=T.shorts+T.longform||1;$('shortsHead').textContent=`${Math.round(T.shorts/st*100)}% of what you opened was Shorts`;
+$('shortsStack').innerHTML=`<div style="width:${T.shorts/st*100}%;background:var(--coral)">Shorts ${fmt(T.shorts)}</div><div style="width:${T.longform/st*100}%;background:var(--ink)">Long-form ${fmt(T.longform)}</div>`;
+$('shortsNote').textContent=H?`Estimated time on Shorts: about ${fmt(T.shorts_hours)} hours, separate from the long-form hours above.`:'';
+
+
+sliders();renderHours();stories();
+</script></body></html>

@@ -1,0 +1,45 @@
+# yth settings. Safe to share: this file holds no personal data.
+# The setup assistant edits these for you; you can also change them by hand.
+
+[general]
+timezone = "auto"            # "auto" = your computer's timezone, or e.g. "Asia/Kolkata"
+
+[enrich]
+# "api"  = fetch video lengths from the YouTube Data API (needs YOUTUBE_API_KEY in .env)
+# "none" = no key: counts, timing and channels only (no hours)
+mode = "api"
+# Videos between 1 and 3 minutes can be Shorts or normal videos.
+# "assume-short" (default, instant): treat them all as Shorts.
+# "check": ask youtube.com about each one (video IDs only). More accurate, but slow for big histories.
+shorts_check = "assume-short"
+
+[watchtime]
+default_completion = 0.70    # share of each video you're assumed to watch
+cap_minutes = 90             # one very long video can count for at most this much
+# per-topic overrides, e.g. "Comedy & entertainment" = 0.5 (you can also drag sliders on the dashboard)
+[watchtime.completion]
+
+[categorize]
+# how leftover, unclear titles get sorted after the local embedding pass:
+# "ollama"     = local model on your computer (private)
+# "claude-cli" / "codex-cli" = your Claude / ChatGPT subscription (titles + channel names leave your computer)
+# "anthropic" / "openai" / "gemini" = cloud API key (titles + channel names leave your computer)
+# "none"       = leave them uncategorized
+llm = "none"
+model = ""                   # blank = sensible default for the chosen option
+embeddings = true            # needs the optional "local-ai" install; false = YouTube's own labels only
+
+# Your topics. Edit freely: name = description used to sort videos by meaning.
+[categorize.topics]
+"Startups & business" = "startups, entrepreneurship, founders, building companies, business strategy, marketing, products"
+"Finance & investing" = "personal finance, investing, stock market, mutual funds, money, the economy, trading"
+"Tech, AI & coding" = "technology, artificial intelligence, software, programming, coding, gadgets, computer science"
+"Self-improvement & careers" = "self-improvement, mindset, productivity, habits, motivation, careers, jobs, life advice"
+"Learning & explainers" = "in-depth explainers, tutorials, how-to guides, courses, deep-dive podcasts, case studies"
+"Science & ideas" = "science, space, physics, biology, philosophy, history, big ideas, curiosity"
+"News & politics" = "news, current affairs, politics, geopolitics, government, policy, debates"
+"Comedy & entertainment" = "comedy, stand-up, sketches, entertainment, movies, shows, pop culture, reactions"
+"Lifestyle & travel" = "vlogs, daily life, travel, food, cooking, lifestyle, relationships, personal stories"
+"Health & fitness" = "health, fitness, workouts, nutrition, diet, wellness, sleep, exercise"
+"Music" = "music, songs, live performances, concerts, lofi, playlists"
+"Gaming" = "video games, gameplay, walkthroughs, esports, game reviews"

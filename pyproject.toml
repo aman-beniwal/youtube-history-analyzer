@@ -1,0 +1,27 @@
+[project]
+name = "youtube-history-analyzer"
+version = "0.1.0"
+description = "An honest, private year-in-review of your YouTube watch history. Runs on your laptop."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# local "sort by meaning" (multilingual embeddings). Pulls in PyTorch (~0.5-1 GB).
+local-ai = ["sentence-transformers>=3.0"]
+
+[project.scripts]
+yth = "yth.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yth"]
