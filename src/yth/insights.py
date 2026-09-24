@@ -16,6 +16,8 @@ from .common import Paths, load_config, say
 UNCAT = "Uncategorized"
 HINGLISH = re.compile(r"\b(hai|hain|kya|kaise|kyun|nahi|nahin|mein|aur|bhi|kar|karo|yeh|woh|sabse|paise|bhai|"
                       r"kaun|kitna|ho|gaya|raha|rahe|wala|wale|apna|apne|ke|ki|ka|ko|se)\b", re.I)
+# words that almost never appear in English titles, so one is enough
+HINGLISH_STRONG = {"hai", "hain", "kya", "kaise", "kyun", "nahi", "nahin", "mein", "bhai", "sabse", "kitna", "paise", "wala", "wale"}
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 
 
@@ -27,7 +29,8 @@ def credit(durations, p, cap_min):
 def language_of(title: str, lang) -> str:
     if DEVANAGARI.search(title or "") or str(lang or "").startswith("hi"):
         return "Hindi"
-    if len(HINGLISH.findall(title or "")) >= 2:
+    words = HINGLISH.findall(title or "")
+    if len(words) >= 2 or any(w.lower() in HINGLISH_STRONG for w in words):
         return "Hinglish"
     return "English & other"
 
